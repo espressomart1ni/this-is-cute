@@ -390,12 +390,12 @@ h2 span {
   border: 1px solid rgb(36 35 31 / 5%);
 }
 
-.card-blue.empty-card { background: #dce7e9; }
-.card-yellow.empty-card { background: #f1dfab; }
-.card-pink.empty-card { background: #f1c7c3; }
-.card-green.empty-card { background: #dce3cd; }
-.card-orange.empty-card { background: #edc69f; }
-.card-lilac.empty-card { background: #dfd6e8; }
+.card-blue.empty-card { background: #f0dfde; }
+.card-yellow.empty-card { background: #f3e5e3; }
+.card-pink.empty-card { background: #efdcda; }
+.card-green.empty-card { background: #f4e7e5; }
+.card-orange.empty-card { background: #f1e0de; }
+.card-lilac.empty-card { background: #f5e9e7; }
 
 .card-art {
   position: relative;
