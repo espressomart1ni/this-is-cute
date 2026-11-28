@@ -892,7 +892,7 @@ h2 span {
   background: transparent;
   color: #868178;
   font: inherit;
-  font-size: 10px;
+  font-size: 13px;
   text-decoration: underline;
   text-decoration-color: #e4cecc;
   text-underline-offset: 3px;
@@ -967,12 +967,12 @@ h2 span {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 42px;
+  min-height: 46px;
   padding: 9px 11px;
   border: 1px solid var(--line);
   border-radius: 9px;
   color: #5c5952;
-  font-size: 12px;
+  font-size: 14px;
   cursor: pointer;
 }
 
@@ -1031,7 +1031,7 @@ h2 span {
   background: var(--ink);
   color: var(--paper);
   font: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
