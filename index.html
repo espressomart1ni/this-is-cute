@@ -39,8 +39,8 @@
             <p class="eyebrow"><span class="status-dot"></span> INDEPENDENTLY INTERNETTING</p>
             <h1 id="intro-title">Making little<br />things for the <span>web.</span></h1>
             <p class="intro-description">
-              A collection of experiments, ideas, and useful things I’ve put out into the world.
-              Made with curiosity, good snacks, and an unreasonable number of browser tabs.
+              Experimenting with new ideas, endless coffee, and unreasonable Google searches.
+              A collection of little things I’ve put out into the world.
             </p>
             <a class="scroll-link" href="#work">
               <span class="scroll-icon">↓</span>
@@ -71,7 +71,6 @@
 
           <div class="intro-index" aria-hidden="true">
             <span>PORTFOLIO / 2025—26</span>
-            <span>MADE WITH ♥ & CURIOSITY</span>
           </div>
         </section>
 
@@ -79,7 +78,7 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow">SELECTED WORK</p>
-              <h2 id="work-title">The work shelf<span>·</span></h2>
+              <h2 id="work-title">My work<span>·</span></h2>
             </div>
             <p class="section-aside">A little space for what’s next.</p>
           </div>
@@ -100,8 +99,60 @@
           <a href="https://github.com/espressomart1ni" target="_blank" rel="noreferrer">
             Come say hi on GitHub <span>↗</span>
           </a>
+          <button
+            class="message-open"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="message-dialog"
+          >
+            Leave a little note <span aria-hidden="true">♥</span>
+          </button>
         </section>
       </main>
+
+      <dialog class="message-dialog" id="message-dialog" aria-labelledby="message-title">
+        <div class="message-dialog-heading">
+          <div>
+            <p class="eyebrow">A LITTLE HELLO</p>
+            <h2 id="message-title">Leave a note<span>·</span></h2>
+          </div>
+          <button class="message-close" type="button" aria-label="Close message window">×</button>
+        </div>
+        <p class="message-prompt">Pick a little hello, write your own, or just leave a heart.</p>
+        <form id="message-form">
+          <fieldset class="message-choices">
+            <legend class="visually-hidden">Choose a message</legend>
+            <label class="message-choice">
+              <input type="radio" name="message-option" value="Hi, you're cool, let's connect." checked />
+              <span>Hi, you’re cool, let’s connect</span>
+            </label>
+            <label class="message-choice">
+              <input type="radio" name="message-option" value="I like your work." />
+              <span>I like your work</span>
+            </label>
+            <label class="message-choice">
+              <input type="radio" name="message-option" value="heart" />
+              <span>Just a little heart <span aria-hidden="true">♥</span></span>
+            </label>
+            <label class="message-choice">
+              <input type="radio" name="message-option" value="custom" />
+              <span>Write my own</span>
+            </label>
+          </fieldset>
+          <label class="visually-hidden" for="custom-message">Your custom message</label>
+          <textarea
+            class="custom-message"
+            id="custom-message"
+            name="custom-message"
+            rows="3"
+            maxlength="500"
+            placeholder="Type a little note…"
+            disabled
+          ></textarea>
+          <button class="message-send" type="submit">Send note <span aria-hidden="true">↗</span></button>
+          <p class="message-status" id="message-status" role="status" aria-live="polite"></p>
+        </form>
+      </dialog>
 
       <footer class="footer">
         <a class="footer-mark" href="#top">a.</a>

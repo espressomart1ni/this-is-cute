@@ -7,8 +7,8 @@
   --paper: #f5f3ed;
   --ink: #24231f;
   --muted: #77766f;
-  --line: #dedbd2;
-  --orange: #e56743;
+  --line: #ecd8d7;
+  --orange: #d99091;
 }
 
 * {
@@ -190,7 +190,7 @@ h1 span {
   place-items: center;
   width: 27px;
   height: 27px;
-  border: 1px solid #c9c5bb;
+  border: 1px solid #e4cecc;
   border-radius: 50%;
   color: var(--orange);
   font-size: 15px;
@@ -215,7 +215,7 @@ h1 span {
   width: 184px;
   height: 184px;
   padding: 7px;
-  border: 1px solid #d5d0c5;
+  border: 1px solid #e4cecc;
   border-radius: 50%;
   background: var(--paper);
   transform: rotate(5deg);
@@ -851,7 +851,7 @@ h2 span {
 .outro {
   position: relative;
   display: flex;
-  min-height: 132px;
+  min-height: 154px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
@@ -884,6 +884,180 @@ h2 span {
 
 .outro a:hover { color: var(--orange); }
 .outro a span { color: var(--orange); }
+
+.message-open {
+  margin-top: 9px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #868178;
+  font: inherit;
+  font-size: 10px;
+  text-decoration: underline;
+  text-decoration-color: #e4cecc;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.message-open:hover,
+.message-open span {
+  color: var(--orange);
+}
+
+.message-dialog {
+  width: min(440px, calc(100% - 32px));
+  max-width: none;
+  padding: 27px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 22px 70px rgb(37 34 27 / 18%);
+}
+
+.message-dialog::backdrop {
+  background: rgb(36 35 31 / 38%);
+  backdrop-filter: blur(3px);
+}
+
+.message-dialog-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.message-dialog-heading .eyebrow {
+  margin-bottom: 8px;
+}
+
+.message-dialog-heading h2 {
+  font-size: 27px;
+}
+
+.message-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.message-prompt {
+  margin: 15px 0 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.message-choices {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.message-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: #5c5952;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.message-choice:has(input:checked) {
+  border-color: #d9aaaa;
+  background: #fcf4f3;
+  color: var(--ink);
+}
+
+.message-choice input {
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--orange);
+}
+
+.message-choice span span {
+  color: var(--orange);
+}
+
+.custom-message {
+  display: block;
+  width: 100%;
+  min-height: 78px;
+  margin-top: 10px;
+  padding: 10px 11px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fffdfa;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.custom-message:focus-visible,
+.message-close:focus-visible,
+.message-send:focus-visible,
+.message-open:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.custom-message:disabled {
+  display: none;
+}
+
+.message-send {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.message-send:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.message-status {
+  min-height: 16px;
+  margin: 9px 0 0;
+  color: #77756e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
 
 .footer {
   display: flex;
