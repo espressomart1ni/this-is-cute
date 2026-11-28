@@ -855,6 +855,7 @@ h2 span {
 
 .heart-trigger {
   position: relative;
+  left: 12px;
   z-index: 2;
   display: grid;
   width: 42px;
@@ -877,8 +878,7 @@ h2 span {
   transform: scale(1.08);
 }
 
-.heart-trigger svg,
-.message-heart-only svg {
+.heart-trigger svg {
   width: 23px;
   height: 23px;
   overflow: visible;
@@ -962,8 +962,6 @@ h2 span {
 .floating-bubbles:not([hidden]) .bubble-connect { animation-delay: 20ms; }
 .floating-bubbles:not([hidden]) .bubble-work { animation-delay: 65ms; }
 .floating-bubbles:not([hidden]) .custom-bubble { animation-delay: 105ms; }
-.floating-bubbles:not([hidden]) .bubble-heart { animation-delay: 145ms; }
-
 .floating-bubbles.is-closing .glass-bubble {
   animation: bubble-dismiss 180ms ease-in forwards;
   pointer-events: none;
@@ -1096,25 +1094,6 @@ h2 span {
   background: #fff;
 }
 
-.bubble-heart {
-  --bubble-x: 158px;
-  --bubble-y: -197px;
-  left: 0;
-  top: 0;
-  width: 48px;
-  height: 48px;
-  min-height: 48px;
-  padding: 0;
-  color: #c9777d;
-  rotate: 7deg;
-}
-
-.bubble-heart svg {
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
-}
-
 .message-status {
   position: absolute;
 }
@@ -1233,11 +1212,10 @@ h2 span {
   .top-nav { gap: 17px; }
   .top-nav a { font-size: 10px; }
   .heart-note { right: 0; }
+  .heart-trigger { left: 0; }
   .bubble-connect { --bubble-x: -184px; --bubble-y: -148px; }
   .bubble-work { --bubble-x: -153px; --bubble-y: -92px; }
   .custom-bubble { --bubble-x: -185px; --bubble-y: -218px; }
-  .bubble-heart { --bubble-x: -48px; --bubble-y: -198px; }
-
   .intro {
     min-height: 540px;
     grid-template-columns: 1fr 200px;

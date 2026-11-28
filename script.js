@@ -16,6 +16,7 @@ function setMenuOpen(isOpen) {
     messageOptions.hidden = false;
     messageOptions.classList.remove("is-closing");
     messageTrigger.setAttribute("aria-expanded", "true");
+    messageTrigger.setAttribute("aria-label", "Send a heart without a message");
     messageStatus?.classList.add("visually-hidden");
     return;
   }
@@ -26,6 +27,7 @@ function setMenuOpen(isOpen) {
 
   messageOptions.classList.add("is-closing");
   messageTrigger.setAttribute("aria-expanded", "false");
+  messageTrigger.setAttribute("aria-label", "Open message options");
   menuCloseTimer = window.setTimeout(() => {
     messageOptions.hidden = true;
     messageOptions.classList.remove("is-closing");
@@ -34,11 +36,16 @@ function setMenuOpen(isOpen) {
 }
 
 messageTrigger?.addEventListener("click", () => {
-  const isOpen = messageTrigger.getAttribute("aria-expanded") !== "true";
   if (messageStatus) {
     messageStatus.textContent = "";
   }
-  setMenuOpen(isOpen);
+
+  if (messageTrigger.getAttribute("aria-expanded") === "true") {
+    void sendMessage("♥");
+    return;
+  }
+
+  setMenuOpen(true);
 });
 
 document.addEventListener("pointerdown", (event) => {
@@ -79,6 +86,9 @@ async function sendMessage(message) {
   sendButtons.forEach((button) => {
     button.disabled = true;
   });
+  if (messageTrigger) {
+    messageTrigger.disabled = true;
+  }
   messageStatus.textContent = "Sending your note…";
 
   try {
@@ -104,6 +114,9 @@ async function sendMessage(message) {
     sendButtons.forEach((button) => {
       button.disabled = false;
     });
+    if (messageTrigger) {
+      messageTrigger.disabled = false;
+    }
   }
 }
 
@@ -130,8 +143,4 @@ messageOptions?.addEventListener("submit", (event) => {
   }
 
   void sendMessage(`${message} ♥`);
-});
-
-messageOptions?.querySelector(".message-heart-only")?.addEventListener("click", () => {
-  void sendMessage("♥");
 });
