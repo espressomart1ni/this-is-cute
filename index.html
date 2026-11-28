@@ -118,36 +118,28 @@
           </div>
           <button class="message-close" type="button" aria-label="Close message window">×</button>
         </div>
-        <p class="message-prompt">Pick a little hello, write your own, or just leave a heart.</p>
+        <p class="message-prompt">Write a little note, choose a quick hello, or send just a heart.</p>
         <form id="message-form">
           <fieldset class="message-choices">
-            <legend class="visually-hidden">Choose a message</legend>
-            <label class="message-choice">
-              <input type="radio" name="message-option" value="Hi, you're cool, let's connect." checked />
-              <span>Hi, you’re cool, let’s connect</span>
-            </label>
-            <label class="message-choice">
-              <input type="radio" name="message-option" value="I like your work." />
-              <span>I like your work</span>
-            </label>
-            <label class="message-choice">
-              <input type="radio" name="message-option" value="heart" />
-              <span>Just a little heart <span aria-hidden="true">♥</span></span>
-            </label>
-            <label class="message-choice">
-              <input type="radio" name="message-option" value="custom" />
-              <span>Write my own</span>
-            </label>
+            <legend class="visually-hidden">Quick message options</legend>
+            <button class="message-suggestion" type="button" data-message="Hi, you're cool, let's connect ♥">
+              Hi, you’re cool, let’s connect <span aria-hidden="true">♥</span>
+            </button>
+            <button class="message-suggestion" type="button" data-message="I like your work ♥">
+              I like your work <span aria-hidden="true">♥</span>
+            </button>
+            <button class="message-suggestion" type="button" data-message="♥" aria-label="Just a heart">
+              ♥
+            </button>
           </fieldset>
-          <label class="visually-hidden" for="custom-message">Your custom message</label>
           <textarea
             class="custom-message"
             id="custom-message"
-            name="custom-message"
-            rows="3"
+            name="message"
+            rows="2"
             maxlength="500"
-            placeholder="Type a little note…"
-            disabled
+            aria-label="Your message"
+            required
           ></textarea>
           <button class="message-send" type="submit">Send note <span aria-hidden="true">↗</span></button>
           <p class="message-status" id="message-status" role="status" aria-live="polite"></p>

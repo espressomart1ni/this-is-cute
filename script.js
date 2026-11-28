@@ -11,7 +11,12 @@ const messageStatus = document.querySelector("#message-status");
 const customMessage = document.querySelector("#custom-message");
 
 document.querySelector(".message-open")?.addEventListener("click", () => {
+  messageForm?.reset();
+  if (messageStatus) {
+    messageStatus.textContent = "";
+  }
   messageDialog?.showModal();
+  requestAnimationFrame(() => customMessage?.focus());
 });
 
 document.querySelector(".message-close")?.addEventListener("click", () => {
@@ -24,16 +29,22 @@ messageDialog?.addEventListener("click", (event) => {
   }
 });
 
-messageForm?.querySelectorAll('input[name="message-option"]').forEach((option) => {
-  option.addEventListener("change", () => {
-    const isCustom = option.value === "custom" && option.checked;
-    customMessage.disabled = !isCustom;
-    customMessage.required = isCustom;
-    if (isCustom) {
-      customMessage.focus();
-    }
+messageForm?.querySelectorAll(".message-suggestion").forEach((suggestion) => {
+  suggestion.addEventListener("click", () => {
+    customMessage.value = suggestion.dataset.message ?? "";
+    customMessage.focus();
+    customMessage.setSelectionRange(customMessage.value.length, customMessage.value.length);
   });
 });
+
+function showSentBalloon(message) {
+  const balloon = document.createElement("div");
+  balloon.className = "sent-balloon";
+  balloon.setAttribute("aria-hidden", "true");
+  balloon.textContent = message;
+  messageDialog.append(balloon);
+  window.setTimeout(() => balloon.remove(), 3400);
+}
 
 messageForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -48,16 +59,8 @@ messageForm?.addEventListener("submit", async (event) => {
     return;
   }
 
-  const selectedOption = messageForm.querySelector('input[name="message-option"]:checked');
-  const message =
-    selectedOption?.value === "custom"
-      ? customMessage.value.trim()
-      : selectedOption?.value === "heart"
-        ? "♥"
-        : selectedOption?.value ?? "";
+  const message = customMessage.value.trim();
   const formData = new FormData(messageForm);
-  formData.delete("message-option");
-  formData.delete("custom-message");
   formData.set("message", message);
   const submitButton = messageForm.querySelector('button[type="submit"]');
 
@@ -80,6 +83,9 @@ messageForm?.addEventListener("submit", async (event) => {
     }
 
     messageStatus.textContent = "Thanks! Your note has been sent.";
+    showSentBalloon(message);
+    messageForm.reset();
+    customMessage.focus();
   } catch {
     messageStatus.textContent = "Couldn’t send your note. Please check your connection and try again.";
   } finally {
