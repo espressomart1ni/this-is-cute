@@ -259,14 +259,6 @@ h1 span {
   box-shadow: 0 7px 16px rgb(37 34 27 / 9%);
 }
 
-.note-spark {
-  position: absolute;
-  top: -12px;
-  right: -9px;
-  color: #e8a45b;
-  font-size: 16px;
-}
-
 .note-tail {
   position: absolute;
   right: -9px;
@@ -287,10 +279,6 @@ h1 span {
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 700;
-}
-
-.profile-caption span {
-  color: var(--orange);
 }
 
 .orbit {
@@ -858,16 +846,8 @@ h2 span {
   border-top: 1px solid var(--line);
 }
 
-.outro-spark {
-  position: absolute;
-  top: 25px;
-  left: calc(50% - 70px);
-  color: #dfa16c;
-  font-size: 18px;
-}
-
 .outro p {
-  margin: 0 0 8px;
+  margin: 0 0 17px;
   font-family: "Manrope", sans-serif;
   font-size: 17px;
   font-weight: 600;
@@ -878,163 +858,194 @@ h2 span {
   color: #868178;
   text-decoration-color: #c9c4b8;
   text-underline-offset: 3px;
-  font-size: 10px;
+  font-size: 14px;
   transition: color 160ms ease;
 }
 
 .outro a:hover { color: var(--orange); }
 .outro a span { color: var(--orange); }
 
-.message-open {
-  margin-top: 9px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #868178;
-  font: inherit;
-  font-size: 13px;
-  text-decoration: underline;
-  text-decoration-color: #e4cecc;
-  text-underline-offset: 3px;
-  cursor: pointer;
-  transition: color 160ms ease;
+.heart-note {
+  position: absolute;
+  right: 5px;
+  bottom: 8px;
+  z-index: 4;
 }
 
-.message-open:hover,
-.message-open span {
-  color: var(--orange);
-}
-
-.message-dialog {
-  width: min(440px, calc(100% - 32px));
-  max-width: none;
-  padding: 27px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 22px 70px rgb(37 34 27 / 18%);
-}
-
-.message-dialog::backdrop {
-  background: rgb(36 35 31 / 38%);
-  backdrop-filter: blur(3px);
-}
-
-.message-dialog-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-.message-dialog-heading .eyebrow {
-  margin-bottom: 8px;
-}
-
-.message-dialog-heading h2 {
-  font-size: 27px;
-}
-
-.message-close {
+.heart-trigger,
+.message-heart-only {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--line);
+  border: 1px solid #e4cecc;
   border-radius: 50%;
-  background: transparent;
-  color: var(--muted);
-  font-size: 20px;
+  background: #fff8f7;
+  color: var(--orange);
   cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
-.message-prompt {
-  margin: 15px 0 18px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
+.heart-trigger {
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 4px 12px rgb(65 40 38 / 10%);
+}
+
+.heart-trigger:hover,
+.heart-trigger[aria-expanded="true"] {
+  background: #f9e8e7;
+  box-shadow: 0 6px 16px rgb(65 40 38 / 14%);
+  transform: scale(1.06);
+}
+
+.heart-trigger svg,
+.message-heart-only svg {
+  width: 23px;
+  height: 23px;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.heart-trigger:focus-visible,
+.message-heart-only:focus-visible,
+.message-suggestion:focus-visible,
+.message-send:focus-visible,
+.custom-message:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.message-panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 15px);
+  width: min(330px, calc(100vw - 42px));
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 17px 17px 4px 17px;
+  background: #fffdfa;
+  box-shadow: 0 12px 32px rgb(37 34 27 / 14%);
+  transform-origin: bottom right;
+}
+
+.message-panel:not([hidden]) {
+  animation: message-pop 220ms cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+
+@keyframes message-pop {
+  from {
+    opacity: 0;
+    transform: translate(10px, 12px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0) scale(1);
+  }
+}
+
+.message-panel-title {
+  margin: 0 0 11px;
+  color: var(--ink);
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .message-choices {
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-start;
+  flex-direction: column;
   gap: 8px;
   margin: 0;
   padding: 0;
-  border: 0;
 }
 
 .message-suggestion {
-  min-height: 42px;
-  padding: 9px 12px;
+  min-height: 38px;
+  padding: 8px 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fffdfa;
+  border-radius: 18px 18px 18px 5px;
+  background: #fcf4f3;
   color: #5c5952;
   font: inherit;
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.message-suggestion:nth-child(2) {
+  margin-left: 18px;
+  transform: rotate(2deg);
+}
+
+.message-suggestion:nth-child(1) {
+  transform: rotate(-2deg);
 }
 
 .message-suggestion:hover,
 .message-suggestion:focus-visible {
   border-color: #d9aaaa;
-  background: #fcf4f3;
+  background: #f9e8e7;
   color: var(--ink);
-}
-
-.message-suggestion span,
-.message-suggestion[aria-label="Just a heart"] {
-  color: var(--orange);
-}
-
-.message-suggestion[aria-label="Just a heart"] {
-  font-size: 18px;
+  transform: translateX(3px) rotate(0);
 }
 
 .custom-message {
   display: block;
   width: 100%;
-  min-height: 88px;
-  margin-top: 10px;
-  padding: 13px 15px;
-  resize: vertical;
+  min-height: 66px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  resize: none;
   border: 1px solid #e4cecc;
   border-radius: 15px 15px 15px 4px;
   background: #fffdfa;
   color: var(--ink);
   font: inherit;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.5;
   caret-color: var(--orange);
-}
-
-.custom-message:focus-visible,
-.message-suggestion:focus-visible,
-.message-close:focus-visible,
-.message-send:focus-visible,
-.message-open:focus-visible {
-  outline: 2px solid var(--orange);
-  outline-offset: 3px;
 }
 
 .custom-message:focus {
   border-color: var(--orange);
 }
 
+.message-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.message-heart-only {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 auto;
+}
+
+.message-heart-only:hover {
+  background: #f9e8e7;
+  transform: scale(1.06);
+}
+
+.message-heart-only svg {
+  width: 21px;
+  height: 21px;
+}
+
 .message-send {
   display: flex;
-  width: 100%;
+  flex: 1;
   align-items: center;
   justify-content: space-between;
-  margin-top: 12px;
-  padding: 12px 14px;
+  min-height: 39px;
+  padding: 10px 13px;
   border: 0;
-  border-radius: 9px;
-  background: var(--ink);
-  color: var(--paper);
+  border-radius: 999px;
+  background: #302d29;
+  color: #fffdfa;
   font: inherit;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1045,8 +1056,8 @@ h2 span {
 }
 
 .message-status {
-  min-height: 16px;
-  margin: 9px 0 0;
+  min-height: 0;
+  margin: 0;
   color: #77756e;
   font-size: 11px;
   line-height: 1.5;
@@ -1055,48 +1066,57 @@ h2 span {
 .sent-balloon {
   position: fixed;
   z-index: 20;
-  bottom: 24px;
+  bottom: 12px;
   left: 50%;
-  width: max-content;
-  max-width: min(280px, calc(100vw - 32px));
-  padding: 13px 17px;
-  border: 1px solid #d9aaaa;
-  border-radius: 20px 20px 20px 5px;
-  background: #fff8f7;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  pointer-events: none;
+  animation: heart-float 3.4s ease-out forwards;
+}
+
+.sent-balloon-heart {
+  width: 70px;
+  height: 70px;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgb(125 62 70 / 24%));
+}
+
+.sent-balloon-heart path:first-child {
+  fill: #e9929a;
+  stroke: #d77d87;
+  stroke-width: 1.5;
+}
+
+.sent-balloon-heart path:last-child {
+  fill: none;
+  stroke: #bd8c8d;
+  stroke-width: 1.5;
+}
+
+.sent-message-label {
+  max-width: min(240px, calc(100vw - 32px));
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 14px 14px 14px 4px;
+  background: #fffdfa;
   color: var(--ink);
-  box-shadow: 0 8px 24px rgb(65 40 38 / 14%);
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: 12px;
   text-align: center;
   overflow-wrap: anywhere;
-  pointer-events: none;
-  animation: note-float 3.2s ease-out forwards;
 }
 
-.sent-balloon::after {
-  position: absolute;
-  bottom: -7px;
-  left: 18px;
-  width: 12px;
-  height: 12px;
-  border-right: 1px solid #d9aaaa;
-  border-bottom: 1px solid #d9aaaa;
-  background: #fff8f7;
-  content: "";
-  transform: rotate(45deg);
-}
-
-@keyframes note-float {
+@keyframes heart-float {
   0% {
     opacity: 0;
-    transform: translate(-50%, 0) scale(0.85);
+    transform: translate(-50%, 0) scale(0.8) rotate(-8deg);
   }
-  12% {
+  14% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate(calc(-50% + 28px), -78vh) scale(1.05);
+    transform: translate(calc(-50% + 44px), -82vh) scale(1.08) rotate(8deg);
   }
 }
 
@@ -1195,7 +1215,8 @@ h2 span {
     transition-duration: 0.01ms !important;
   }
 
+  .message-panel:not([hidden]),
   .sent-balloon {
-    animation-duration: 0.01ms;
+    animation: none;
   }
 }
