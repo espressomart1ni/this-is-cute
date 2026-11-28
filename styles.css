@@ -846,7 +846,7 @@ h2 span {
 
 .heart-note {
   position: absolute;
-  right: 220px;
+  right: 195px;
   bottom: 8px;
   z-index: 4;
   width: 42px;
@@ -1232,7 +1232,7 @@ h2 span {
   .wordmark { font-size: 11px; }
   .top-nav { gap: 17px; }
   .top-nav a { font-size: 10px; }
-  .heart-note { right: 5px; }
+  .heart-note { right: 0; }
   .bubble-connect { --bubble-x: -184px; --bubble-y: -148px; }
   .bubble-work { --bubble-x: -153px; --bubble-y: -92px; }
   .custom-bubble { --bubble-x: -185px; --bubble-y: -218px; }
