@@ -72,40 +72,47 @@
               type="button"
               aria-label="Send Ark a note"
               aria-expanded="false"
-              aria-controls="message-panel"
+              aria-controls="message-options"
             >
               <svg viewBox="0 0 32 32" aria-hidden="true">
                 <path d="M16 28s-12-7.2-12-16a7 7 0 0 1 12-4.9A7 7 0 0 1 28 12c0 8.8-12 16-12 16Z" />
               </svg>
             </button>
-            <form class="message-panel" id="message-panel" hidden>
-              <p class="message-panel-title">A little hello?</p>
-              <div class="message-choices" role="group" aria-label="Quick messages">
-                <button class="message-suggestion" type="button" data-message="Hi, you're cool, let's connect">
-                  Hi, you’re cool, let’s connect
-                </button>
-                <button class="message-suggestion" type="button" data-message="I like your work">
-                  I like your work
+            <form class="floating-bubbles" id="message-options" aria-label="Send a little note" hidden>
+              <button
+                class="glass-bubble message-suggestion bubble-connect"
+                type="button"
+                data-message="Hi, you're cool, let's connect"
+              >
+                Hi, you’re cool,<br />let’s connect
+              </button>
+              <button
+                class="glass-bubble message-suggestion bubble-work"
+                type="button"
+                data-message="I like your work"
+              >
+                I like your work
+              </button>
+              <div class="glass-bubble custom-bubble">
+                <label class="visually-hidden" for="custom-message">Write a custom note</label>
+                <textarea
+                  class="custom-message"
+                  id="custom-message"
+                  name="message"
+                  rows="2"
+                  maxlength="500"
+                  placeholder="Write your own…"
+                ></textarea>
+                <button class="custom-send" type="submit" aria-label="Send custom note">
+                  <span aria-hidden="true">↗</span>
                 </button>
               </div>
-              <label class="visually-hidden" for="custom-message">Write a custom note</label>
-              <textarea
-                class="custom-message"
-                id="custom-message"
-                name="message"
-                rows="2"
-                maxlength="500"
-                placeholder="Write your own…"
-              ></textarea>
-              <div class="message-panel-actions">
-                <button class="message-heart-only" type="button" aria-label="Send just a heart">
-                  <svg viewBox="0 0 32 32" aria-hidden="true">
-                    <path d="M16 28s-12-7.2-12-16a7 7 0 0 1 12-4.9A7 7 0 0 1 28 12c0 8.8-12 16-12 16Z" />
-                  </svg>
-                </button>
-                <button class="message-send" type="submit">Send note <span aria-hidden="true">↗</span></button>
-              </div>
-              <p class="message-status" id="message-status" role="status" aria-live="polite"></p>
+              <button class="glass-bubble message-heart-only bubble-heart" type="button" aria-label="Send just a heart">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M16 28s-12-7.2-12-16a7 7 0 0 1 12-4.9A7 7 0 0 1 28 12c0 8.8-12 16-12 16Z" />
+                </svg>
+              </button>
+              <p class="message-status visually-hidden" id="message-status" role="status" aria-live="polite"></p>
             </form>
           </div>
         </section>

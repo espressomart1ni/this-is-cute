@@ -1,21 +1,36 @@
 const messageEndpoint = "https://formspree.io/f/xqpqodpj";
 const messageArea = document.querySelector(".heart-note");
 const messageTrigger = document.querySelector(".heart-trigger");
-const messagePanel = document.querySelector("#message-panel");
+const messageOptions = document.querySelector("#message-options");
 const customMessage = document.querySelector("#custom-message");
 const messageStatus = document.querySelector("#message-status");
-const messageForm = document.querySelector("#message-panel");
+let menuCloseTimer;
 
-function setMessagePanelOpen(isOpen) {
-  if (!messagePanel || !messageTrigger) {
+function setMenuOpen(isOpen) {
+  if (!messageOptions || !messageTrigger) {
     return;
   }
 
-  messagePanel.hidden = !isOpen;
-  messageTrigger.setAttribute("aria-expanded", String(isOpen));
   if (isOpen) {
-    requestAnimationFrame(() => customMessage?.focus());
+    window.clearTimeout(menuCloseTimer);
+    messageOptions.hidden = false;
+    messageOptions.classList.remove("is-closing");
+    messageTrigger.setAttribute("aria-expanded", "true");
+    messageStatus?.classList.add("visually-hidden");
+    return;
   }
+
+  if (messageOptions.hidden || messageOptions.classList.contains("is-closing")) {
+    return;
+  }
+
+  messageOptions.classList.add("is-closing");
+  messageTrigger.setAttribute("aria-expanded", "false");
+  menuCloseTimer = window.setTimeout(() => {
+    messageOptions.hidden = true;
+    messageOptions.classList.remove("is-closing");
+    menuCloseTimer = undefined;
+  }, 220);
 }
 
 messageTrigger?.addEventListener("click", () => {
@@ -23,60 +38,44 @@ messageTrigger?.addEventListener("click", () => {
   if (messageStatus) {
     messageStatus.textContent = "";
   }
-  setMessagePanelOpen(isOpen);
+  setMenuOpen(isOpen);
 });
 
 document.addEventListener("pointerdown", (event) => {
-  if (messagePanel && !messagePanel.hidden && !messageArea?.contains(event.target)) {
-    setMessagePanelOpen(false);
+  if (messageOptions && !messageOptions.hidden && !messageArea?.contains(event.target)) {
+    setMenuOpen(false);
   }
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && messagePanel && !messagePanel.hidden) {
-    setMessagePanelOpen(false);
+  if (event.key === "Escape" && messageOptions && !messageOptions.hidden) {
+    setMenuOpen(false);
     messageTrigger?.focus();
   }
 });
 
-messagePanel?.querySelectorAll(".message-suggestion").forEach((suggestion) => {
-  suggestion.addEventListener("click", () => {
-    if (!customMessage) {
-      return;
-    }
-
-    customMessage.value = suggestion.dataset.message ?? "";
-    customMessage.focus();
-    customMessage.setSelectionRange(customMessage.value.length, customMessage.value.length);
-  });
-});
-
-function showSentBalloon(message) {
+function showSentBalloon() {
   const balloon = document.createElement("div");
+  const triggerBounds = messageTrigger?.getBoundingClientRect();
   balloon.className = "sent-balloon";
   balloon.setAttribute("role", "status");
-  balloon.setAttribute("aria-live", "polite");
-  balloon.setAttribute("aria-label", message === "♥" ? "A heart has been sent" : `A note has been sent: ${message}`);
+  balloon.setAttribute("aria-label", "Your heart is on its way");
+  if (triggerBounds) {
+    balloon.style.setProperty("--balloon-x", `${triggerBounds.left + triggerBounds.width / 2}px`);
+    balloon.style.setProperty("--balloon-y", `${triggerBounds.top + triggerBounds.height / 2}px`);
+  }
   balloon.innerHTML =
     '<svg class="sent-balloon-heart" viewBox="0 0 100 110" aria-hidden="true"><path d="M50 83C43 76 12 57 12 34 12 17 33 8 50 27 67 8 88 17 88 34c0 23-31 42-38 49Z"/><path d="M50 84c-8 9 9 12 0 24"/></svg>';
-
-  if (message !== "♥") {
-    const label = document.createElement("span");
-    label.className = "sent-message-label";
-    label.textContent = message;
-    balloon.append(label);
-  }
-
   document.body.append(balloon);
   window.setTimeout(() => balloon.remove(), 3600);
 }
 
 async function sendMessage(message) {
-  if (!messageStatus || !messageForm) {
+  if (!messageStatus || !messageOptions) {
     return;
   }
 
-  const sendButtons = messageForm.querySelectorAll('button[type="submit"], .message-heart-only');
+  const sendButtons = messageOptions.querySelectorAll("button");
   sendButtons.forEach((button) => {
     button.disabled = true;
   });
@@ -93,12 +92,14 @@ async function sendMessage(message) {
       throw new Error(`Message service returned ${response.status}.`);
     }
 
-    showSentBalloon(message);
-    messageForm.reset();
+    showSentBalloon();
+    messageOptions.reset();
     messageStatus.textContent = "Your note is on its way.";
-    setMessagePanelOpen(false);
+    messageStatus.classList.add("visually-hidden");
+    setMenuOpen(false);
   } catch {
     messageStatus.textContent = "Couldn’t send your note. Please check your connection and try again.";
+    messageStatus.classList.remove("visually-hidden");
   } finally {
     sendButtons.forEach((button) => {
       button.disabled = false;
@@ -106,20 +107,31 @@ async function sendMessage(message) {
   }
 }
 
-messageForm?.addEventListener("submit", (event) => {
+messageOptions?.querySelectorAll(".message-suggestion").forEach((suggestion) => {
+  suggestion.addEventListener("click", () => {
+    const message = suggestion.dataset.message;
+    if (message) {
+      void sendMessage(`${message} ♥`);
+    }
+  });
+});
+
+messageOptions?.addEventListener("submit", (event) => {
   event.preventDefault();
   const message = customMessage?.value.trim() ?? "";
 
   if (!message) {
     if (messageStatus) {
-      messageStatus.textContent = "Choose a hello, write a note, or tap the heart.";
+      messageStatus.textContent = "Write a little note first, or send just a heart.";
+      messageStatus.classList.remove("visually-hidden");
     }
+    customMessage?.focus();
     return;
   }
 
-  void sendMessage(message);
+  void sendMessage(`${message} ♥`);
 });
 
-messageForm?.querySelector(".message-heart-only")?.addEventListener("click", () => {
+messageOptions?.querySelector(".message-heart-only")?.addEventListener("click", () => {
   void sendMessage("♥");
 });
