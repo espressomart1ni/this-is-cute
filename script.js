@@ -4,7 +4,7 @@ if (year) {
   year.textContent = String(new Date().getFullYear());
 }
 
-const messageEndpoint = ""; // Add your Formspree endpoint to enable message delivery.
+const messageEndpoint = "https://formspree.io/f/xqpqodpj";
 const messageDialog = document.querySelector("#message-dialog");
 const messageForm = document.querySelector("#message-form");
 const messageStatus = document.querySelector("#message-status");
@@ -71,9 +71,8 @@ messageForm?.addEventListener("submit", async (event) => {
       method: "POST",
       headers: {
         Accept: "application/json",
-        "Content-Type": "application/json",
       },
-      body: JSON.stringify(Object.fromEntries(formData)),
+      body: formData,
     });
 
     if (!response.ok) {
