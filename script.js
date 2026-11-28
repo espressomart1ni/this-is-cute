@@ -1,9 +1,3 @@
-const year = document.querySelector("#year");
-
-if (year) {
-  year.textContent = String(new Date().getFullYear());
-}
-
 const messageEndpoint = "https://formspree.io/f/xqpqodpj";
 const messageArea = document.querySelector(".heart-note");
 const messageTrigger = document.querySelector(".heart-trigger");

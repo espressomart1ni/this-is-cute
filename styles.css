@@ -136,14 +136,6 @@ a {
   letter-spacing: 0.11em;
 }
 
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #78a981;
-  box-shadow: 0 0 0 3px rgb(120 169 129 / 15%);
-}
-
 h1,
 h2,
 h3,
@@ -295,19 +287,6 @@ h1 span {
 .orbit-two {
   inset: -13px -28px -25px -10px;
   transform: rotate(26deg);
-}
-
-.intro-index {
-  position: absolute;
-  right: 0;
-  bottom: 20px;
-  left: 0;
-  display: flex;
-  justify-content: space-between;
-  color: #a19e94;
-  font-family: "DM Mono", monospace;
-  font-size: 8px;
-  letter-spacing: 0.08em;
 }
 
 .work-section {
@@ -1172,7 +1151,6 @@ h2 span {
     transform-origin: bottom right;
   }
 
-  .intro-index { bottom: 18px; font-size: 7px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 16px; }
   .empty-card { height: 190px; }
 }
@@ -1195,7 +1173,6 @@ h2 span {
   .intro h1 { font-size: 48px; }
   .intro-description { max-width: 305px; font-size: 12px; }
   .profile-wrap { right: 12px; bottom: 49px; transform: scale(0.62); }
-  .intro-index { font-size: 6px; }
   .work-section { padding: 57px 0 61px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
   h2 { font-size: 28px; }
